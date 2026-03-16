@@ -1,0 +1,22 @@
+﻿@inherits LayoutComponentBase
+
+@* 1. La barra ahora es global y está arriba de todo *@
+<header class="top-row px-4 logo-container">
+    
+        <img src="images/baseball.png" class="logo-animado" alt="Logo" />
+    
+    @* Aquí puedes poner botones o el login *@
+</header>
+
+<div class="page">
+    @* 2. El sidebar ahora empieza debajo de la barra *@
+    <div class="sidebar">
+        <NavMenu />
+    </div>
+
+    <main>
+        <article class="content px-4">
+            @Body
+        </article>
+    </main>
+</div>

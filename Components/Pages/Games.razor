@@ -1,0 +1,90 @@
+
+@page "/games"
+@using BaseballTeam.Application.Interfaces
+@using BaseballTeam.Domain.Entities
+@rendermode InteractiveServer
+
+@inject IBaseBallService BeisbolService
+<h3 class="align-middle text-center text-warning">Juegos por Temporada</h3>
+
+<select @onchange="OnYearChanged" class="form-select mb-4 text-center">
+    <option value="2026">2026</option>
+    <option value="2025">2025</option>
+    <option value="2024">2024</option>
+</select>
+
+@if (games == null) { <p>Cargando...</p> }
+else
+{
+    <table class="table table-hover align-middle shadow-sm">
+    <thead class="table-dark">
+        <tr>
+            <th style="width: 15%">Fecha</th>
+            <th style="width: 20%">Local</th>
+            <th class="text-center" style="width: 15%">Resultado</th>
+            <th style="width: 20%">Visitante</th>
+            <th style="width: 15%">Ganador</th>
+            <th class="text-center" style="width: 15%">Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (Game g in games)
+        {
+            <tr>
+                <td>@g.Date.ToString("dd/MM/yyyy")</td>
+                
+                @* Equipo Local *@
+                <td class="@(g.Winner?.Id == g.HomeTeamId ? "fw-bold text-primary" : "")">
+                    @g.HomeTeam?.Name
+                </td>
+
+                @* Marcador *@
+                <td class="text-center">
+                    <span class="badge rounded-pill bg-light text-dark border p-2">
+                        @g.HomeRaces - @g.AwayRaces
+                    </span>
+                </td>
+
+                @* Equipo Visitante *@
+                <td class="@(g.Winner?.Id == g.AwayTeamId ? "fw-bold text-primary" : "")">
+                    @g.AwayTeam?.Name
+                </td>
+
+                @* Columna Ganador *@
+                <td>
+                    @if (g.Finished)
+                    {
+                        <span class="badge bg-success">@g.Winner?.Name</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning text-dark">En curso</span>
+                    }
+                </td>
+
+                @* Botón Boxscore *@
+                <td class="text-center">
+                    <a href="/game-boxscore/@g.Id" class="btn btn-outline-primary btn-sm">
+                        <i class="bi bi-file-earmark-bar-graph"></i> Boxscore
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+}
+
+@code {
+    private List<Game> games = new();
+    private int selectedYear = 2026;
+
+    protected override async Task OnInitializedAsync() => await LoadGames();
+
+    private async Task OnYearChanged(ChangeEventArgs e)
+    {
+        selectedYear = int.Parse(e.Value.ToString());
+        await LoadGames();
+    }
+
+    private async Task LoadGames() => games = await BeisbolService.GetGamesBdyYearAsync(selectedYear);
+}

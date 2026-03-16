@@ -1,0 +1,13 @@
+@using BaseballTeam.Domain.Entities
+
+<div class="card h-100 shadow-sm border-0">
+    <div class="card-body">
+        <h5 class="card-title font-weight-bold">@Jugador.FullName</h5>
+        <p class="card-text text-muted">#@Jugador.TshirtNumber | @Jugador.Position</p>
+        <div class="badge bg-primary">AVG: @Jugador.BattingAverage.ToString("N3")</div>
+    </div>
+</div>
+
+@code {
+    [Parameter] public Player Jugador { get; set; } = null!;
+}

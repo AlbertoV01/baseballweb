@@ -1,0 +1,38 @@
+@page "/Players"
+@using BaseballTeam.Application.Interfaces
+@using BaseballTeam.Domain.Entities
+@rendermode InteractiveServer
+@inject IBaseBallService PlayerService
+
+<PageTitle>Roster del Equipo</PageTitle>
+
+<h1 class="mb-4 text-2xl font-bold text-center text-warning">Roster de Jugadores</h1>
+
+@if (jugadores == null)
+{
+    <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Cargando...</span>
+    </div>
+}
+else
+{
+   <div class="row row-cols-1 row-cols-md-3 g-4">
+        @foreach (Player j in jugadores)
+        {
+            <div class=" h-100 b-primary border-10 shadow-sm border-10">
+            @* AQUÍ REUTILIZAS EL COMPONENTE *@
+            <PlayerCard Jugador="j" />
+        </div>
+        }
+    </div>
+}
+
+@code {
+    private List<Player>? jugadores;
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Aquí es donde sucede la magia asíncrona
+        jugadores = await PlayerService.GetPlayersAsync();
+    }
+}

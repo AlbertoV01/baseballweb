@@ -1,0 +1,80 @@
+/* Barra superior que cubre TODO el ancho */
+.top-row {
+    height: 3.5rem;
+    /* Color blanco con mucha transparencia */
+    background-color: rgba(46, 46, 46,0.4); 
+    /* El truco del desenfoque */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px); /* Para Safari */
+    
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    
+}
+
+/* Ajustamos el contenedor para que no se meta debajo de la barra fija */
+.page {
+    display: flex;
+    margin-top: 3.5rem; /* El mismo alto que la barra superior */
+    min-height: calc(100vh - 3.5rem);
+}
+
+.sidebar {
+    width: 250px;
+    /*background-image: linear-gradient(180deg, rgb(239, 219, 83) 0%, #3d3d10 70%);
+    /* Hacemos que el sidebar sea fijo también si quieres que solo scrollee el contenido */
+    position: sticky;
+    top: 3.5rem;
+    height: calc(100vh - 3.5rem);
+    background-color: rgb(46, 46, 46);
+}
+
+/* 2. El contenedor del logo */
+.logo-container {
+    width: 100%; /* Ajusta según cuánto espacio quieras que recorra */
+    overflow: hidden;
+}
+
+/* 3. La imagen y su animación */
+.logo-animado {
+    height: 40px; /* Ajusta el tamaño de tu logo */
+    animation: moverLadoALado 30s ease-in-out infinite;
+}
+
+/* 4. Definición del movimiento */
+@keyframes moverLadoALado {
+    0% {
+        transform: translateX(-100px);
+    }
+    
+    50% {
+        
+        transform: translateX(calc(105vw - 100%)); /* Se mueve 100px a la derecha */
+    }
+    100% {
+        transform: translateX(-100px); /* Regresa al inicio */
+    }
+}
+
+
+main {
+    flex: 1;
+    min-width: 0;
+}
+
+@media (max-width: 640.98px) {
+    .page {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        top: 0;
+    }
+}

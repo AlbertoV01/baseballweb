@@ -1,0 +1,67 @@
+@page "/equipo/{Id:int}"
+
+@using BaseballTeam.Application.Interfaces
+@using BaseballTeam.Domain.Entities
+@using BaseballTeam.Application
+@rendermode InteractiveServer
+@inject IBaseBallService BeisbolService
+@using BaseballTeam.Components.Pages;
+
+<div class="container mt-4">
+    @if (equipo == null) {
+        <p>Cargando detalles...</p>
+    } else {
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/posiciones">Posiciones</a></li>
+                <li class="breadcrumb-item active">@equipo.Name</li>
+            </ol>
+        </nav>
+
+        
+
+        <div class="jumbotron p-5 mb-4 bg-primary text-white rounded-3 shadow">
+            <h1 class="display-4 fw-bold">@equipo.Name de @equipo.City</h1>
+            <p class="lead">Manager: <strong>@equipo.Manager</strong></p>
+            <hr class="my-4">
+            <div class="d-flex gap-4">
+                <div><span class="h3">@equipo.GamesWins</span> Ganados</div>
+                <div><span class="h3">@equipo.GamesLoses</span> Perdidos</div>
+            </div>
+        </div>
+        
+        <h3>Roster del Equipo (Buscando ID de Equipo: @Id)</h3>
+        @* Aquí podrías reutilizar el componente de lista de jugadores filtrado por equipo *@
+        @if (jugadores == null)
+{
+    <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Cargando...</span>
+    </div>
+}
+else
+{
+    <p>Se encontraron @jugadores.Count jugadores.</p>
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        @foreach (Player j in jugadores)
+        {
+            <div class="col">
+            @* AQUÍ REUTILIZAS EL COMPONENTE *@
+            <PlayerCard Jugador="j" />
+        </div>
+        }
+    </div>
+}
+    }
+</div>
+
+@code {
+    [Parameter] public int Id { get; set; }
+    private Team? equipo;
+private List<Player> jugadores = new List<Player>();
+    protected override async Task OnInitializedAsync()
+    {
+        equipo = await BeisbolService.GetTeamByIdAsync(Id);
+        // Cargamos SOLO los jugadores de este equipo
+        jugadores = await BeisbolService.GetPlayersByTeamAsync(Id);
+    }
+}

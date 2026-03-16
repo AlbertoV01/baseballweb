@@ -1,0 +1,334 @@
+/* /Components/Layout/MainLayout.razor.rz.scp.css */
+/* Barra superior que cubre TODO el ancho */
+.top-row[b-79s5q7iues] {
+    height: 3.5rem;
+    /* Color blanco con mucha transparencia */
+    background-color: rgba(46, 46, 46,0.4); 
+    /* El truco del desenfoque */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px); /* Para Safari */
+    
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    
+}
+
+/* Ajustamos el contenedor para que no se meta debajo de la barra fija */
+.page[b-79s5q7iues] {
+    display: flex;
+    margin-top: 3.5rem; /* El mismo alto que la barra superior */
+    min-height: calc(100vh - 3.5rem);
+}
+
+.sidebar[b-79s5q7iues] {
+    width: 250px;
+    /*background-image: linear-gradient(180deg, rgb(239, 219, 83) 0%, #3d3d10 70%);
+    /* Hacemos que el sidebar sea fijo también si quieres que solo scrollee el contenido */
+    position: sticky;
+    top: 3.5rem;
+    height: calc(100vh - 3.5rem);
+    background-color: rgb(46, 46, 46);
+}
+
+/* 2. El contenedor del logo */
+.logo-container[b-79s5q7iues] {
+    width: 100%; /* Ajusta según cuánto espacio quieras que recorra */
+    overflow: hidden;
+}
+
+/* 3. La imagen y su animación */
+.logo-animado[b-79s5q7iues] {
+    height: 40px; /* Ajusta el tamaño de tu logo */
+    animation: moverLadoALado-b-79s5q7iues 30s ease-in-out infinite;
+}
+
+/* 4. Definición del movimiento */
+@keyframes moverLadoALado-b-79s5q7iues {
+    0% {
+        transform: translateX(-100px);
+    }
+    
+    50% {
+        
+        transform: translateX(calc(105vw - 100%)); /* Se mueve 100px a la derecha */
+    }
+    100% {
+        transform: translateX(-100px); /* Regresa al inicio */
+    }
+}
+
+
+main[b-79s5q7iues] {
+    flex: 1;
+    min-width: 0;
+}
+
+@media (max-width: 640.98px) {
+    .page[b-79s5q7iues] {
+        flex-direction: column;
+    }
+    .sidebar[b-79s5q7iues] {
+        width: 100%;
+        height: auto;
+        position: relative;
+        top: 0;
+    }
+}
+/* /Components/Layout/NavMenu.razor.rz.scp.css */
+.navbar-toggler[b-x4npz6ksau] {
+    appearance: none;
+    cursor: pointer;    
+    width: 3.5rem;
+    height: 2.5rem;
+    color: white;
+    position: absolute;
+    top: 0.5rem;
+    right: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.55%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") no-repeat center/1.75rem rgba(255, 255, 255, 0.1);
+}
+
+.navbar-toggler:checked[b-x4npz6ksau] {
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+.top-row[b-x4npz6ksau] {
+    min-height: 3.5rem;
+}
+
+.navbar-brand[b-x4npz6ksau] {
+    font-size: 1.1rem;
+}
+
+.bi[b-x4npz6ksau] {
+    display: inline-block;
+    position: relative;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-right: 0.75rem;
+    top: -1px;
+    background-size: cover;
+}
+
+
+
+.nav-item[b-x4npz6ksau] {
+    font-size: 0.9rem;
+    padding-bottom: 0.5rem;
+}
+
+    .nav-item:first-of-type[b-x4npz6ksau] {
+        padding-top: 1rem;
+    }
+
+    .nav-item:last-of-type[b-x4npz6ksau] {
+        padding-bottom: 1rem;
+    }
+
+    .nav-item[b-x4npz6ksau]  .nav-link {
+        color: #d7d7d7;
+        background: none;
+        border: none;
+        border-radius: 4px;
+        height: 3rem;
+        display: flex;
+        align-items: center;
+        line-height: 3rem;
+        width: 100%;
+    }
+
+.nav-item[b-x4npz6ksau]  a.active {
+    background-color: rgba(255,255,255,0.37);
+    color: white;
+}
+
+.nav-item[b-x4npz6ksau]  .nav-link:hover {
+    background-color: rgba(255,255,255,0.1);
+    color: white;
+}
+
+.nav-scrollable[b-x4npz6ksau] {
+    display: none;
+}
+
+.navbar-toggler:checked ~ .nav-scrollable[b-x4npz6ksau] {
+    display: block;
+}
+
+@media (min-width: 641px) {
+    .navbar-toggler[b-x4npz6ksau] {
+        display: none;
+    }
+
+    .nav-scrollable[b-x4npz6ksau] {
+        /* Never collapse the sidebar for wide screens */
+        display: block;
+
+        /* Allow sidebar to scroll for tall menus */
+        height: calc(100vh - 3.5rem);
+        overflow-y: auto;
+    }
+}
+/* /Components/Layout/ReconnectModal.razor.rz.scp.css */
+.components-reconnect-first-attempt-visible[b-kxdr8rsns4],
+.components-reconnect-repeated-attempt-visible[b-kxdr8rsns4],
+.components-reconnect-failed-visible[b-kxdr8rsns4],
+.components-pause-visible[b-kxdr8rsns4],
+.components-resume-failed-visible[b-kxdr8rsns4],
+.components-rejoining-animation[b-kxdr8rsns4] {
+    display: none;
+}
+
+#components-reconnect-modal.components-reconnect-show .components-reconnect-first-attempt-visible[b-kxdr8rsns4],
+#components-reconnect-modal.components-reconnect-show .components-rejoining-animation[b-kxdr8rsns4],
+#components-reconnect-modal.components-reconnect-paused .components-pause-visible[b-kxdr8rsns4],
+#components-reconnect-modal.components-reconnect-resume-failed .components-resume-failed-visible[b-kxdr8rsns4],
+#components-reconnect-modal.components-reconnect-retrying[b-kxdr8rsns4],
+#components-reconnect-modal.components-reconnect-retrying .components-reconnect-repeated-attempt-visible[b-kxdr8rsns4],
+#components-reconnect-modal.components-reconnect-retrying .components-rejoining-animation[b-kxdr8rsns4],
+#components-reconnect-modal.components-reconnect-failed[b-kxdr8rsns4],
+#components-reconnect-modal.components-reconnect-failed .components-reconnect-failed-visible[b-kxdr8rsns4] {
+    display: block;
+}
+
+
+#components-reconnect-modal[b-kxdr8rsns4] {
+    background-color: white;
+    width: 20rem;
+    margin: 20vh auto;
+    padding: 2rem;
+    border: 0;
+    border-radius: 0.5rem;
+    box-shadow: 0 3px 6px 2px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    transition: display 0.5s allow-discrete, overlay 0.5s allow-discrete;
+    animation: components-reconnect-modal-fadeOutOpacity-b-kxdr8rsns4 0.5s both;
+    &[open]
+
+{
+    animation: components-reconnect-modal-slideUp-b-kxdr8rsns4 1.5s cubic-bezier(.05, .89, .25, 1.02) 0.3s, components-reconnect-modal-fadeInOpacity-b-kxdr8rsns4 0.5s ease-in-out 0.3s;
+    animation-fill-mode: both;
+}
+
+}
+
+#components-reconnect-modal[b-kxdr8rsns4]::backdrop {
+    background-color: rgba(0, 0, 0, 0.4);
+    animation: components-reconnect-modal-fadeInOpacity-b-kxdr8rsns4 0.5s ease-in-out;
+    opacity: 1;
+}
+
+@keyframes components-reconnect-modal-slideUp-b-kxdr8rsns4 {
+    0% {
+        transform: translateY(30px) scale(0.95);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+@keyframes components-reconnect-modal-fadeInOpacity-b-kxdr8rsns4 {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes components-reconnect-modal-fadeOutOpacity-b-kxdr8rsns4 {
+    0% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+.components-reconnect-container[b-kxdr8rsns4] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+#components-reconnect-modal p[b-kxdr8rsns4] {
+    margin: 0;
+    text-align: center;
+}
+
+#components-reconnect-modal button[b-kxdr8rsns4] {
+    border: 0;
+    background-color: #6b9ed2;
+    color: white;
+    padding: 4px 24px;
+    border-radius: 4px;
+}
+
+    #components-reconnect-modal button:hover[b-kxdr8rsns4] {
+        background-color: #3b6ea2;
+    }
+
+    #components-reconnect-modal button:active[b-kxdr8rsns4] {
+        background-color: #6b9ed2;
+    }
+
+.components-rejoining-animation[b-kxdr8rsns4] {
+    position: relative;
+    width: 80px;
+    height: 80px;
+}
+
+    .components-rejoining-animation div[b-kxdr8rsns4] {
+        position: absolute;
+        border: 3px solid #0087ff;
+        opacity: 1;
+        border-radius: 50%;
+        animation: components-rejoining-animation-b-kxdr8rsns4 1.5s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+    }
+
+        .components-rejoining-animation div:nth-child(2)[b-kxdr8rsns4] {
+            animation-delay: -0.5s;
+        }
+
+@keyframes components-rejoining-animation-b-kxdr8rsns4 {
+    0% {
+        top: 40px;
+        left: 40px;
+        width: 0;
+        height: 0;
+        opacity: 0;
+    }
+
+    4.9% {
+        top: 40px;
+        left: 40px;
+        width: 0;
+        height: 0;
+        opacity: 0;
+    }
+
+    5% {
+        top: 40px;
+        left: 40px;
+        width: 0;
+        height: 0;
+        opacity: 1;
+    }
+
+    100% {
+        top: 0px;
+        left: 0px;
+        width: 80px;
+        height: 80px;
+        opacity: 0;
+    }
+}
